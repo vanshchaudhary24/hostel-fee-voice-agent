@@ -1,4 +1,4 @@
-# hostel-fee-voice-agent
+# Hostel-Fee-Voice-Agent
 An AI-powered bilingual (Hindi &amp; English) Hostel Fee Voice Agent built using FastAPI, WebSockets, LangGraph, Gemini Flash, Sarvam AI, Twilio and SQLite. It handles inbound and outbound phone calls, answers student fee-related queries, manages payment reminders, supports automated retries, and provides real-time conversational voice interactions.
 
 # Bilingual Hostel Fee Voice Assistant
@@ -31,7 +31,7 @@ A **Bilingual (English + Hindi / Hinglish) AI Voice Agent** for hostel fee remin
 
 ---
 
-## How We Implemented It
+## How I Implemented It
 
 - **Bilingual Telephony Pipeline (`server.py`, `speech.py`)**: Twilio streams `8kHz u-law` audio over `/ws/call`. `EnergyVAD` detects speech end (600ms silence) and converts frames to `16kHz` WAV for Sarvam `saarika:v2` STT. Gemini replies ($\le 2$ short sentences in English/Hindi/Hinglish) are split sentence-by-sentence and streamed back via Sarvam `bulbul:v3` TTS.
 - **Zero-Silence & Barge-In**: Pre-cached `.ulaw` clips play if processing exceeds 1.8s (`filler`), caller is silent for 6s (`still_there`), or an API fails (`fallback_error`). Caller speech while the bot talks cancels TTS and sends a Twilio `clear` frame.
