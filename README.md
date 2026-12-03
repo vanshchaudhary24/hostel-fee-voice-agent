@@ -1,3 +1,6 @@
+# hostel-fee-voice-agent
+An AI-powered bilingual (Hindi &amp; English) Hostel Fee Voice Agent built using FastAPI, WebSockets, LangGraph, Gemini Flash, Sarvam AI, Twilio and SQLite. It handles inbound and outbound phone calls, answers student fee-related queries, manages payment reminders, supports automated retries, and provides real-time conversational voice interactions.
+
 # Bilingual Hostel Fee Voice Assistant
 
 A **Bilingual (English + Hindi / Hinglish) AI Voice Agent** for hostel fee reminders (outbound) and fee/policy inquiries (inbound). Built directly over **Bidirectional WebSockets** with **FastAPI**, **LangGraph**, **Gemini 2.5 Flash**, **Sarvam AI (STT/TTS)**, **Twilio**, and **SQLite (WAL mode)**.
